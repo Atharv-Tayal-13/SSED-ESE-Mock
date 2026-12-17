@@ -1,0 +1,68 @@
+# Lab 5 uninstall (2026-12-17T13:17:25Z)
+$ helm history ssed-release -n ssed-helm
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Thu Dec 17 12:57:33 2026	superseded	ssed-makeup-1.0.0	1.0.0      	Install complete
+2       	Thu Dec 17 12:57:58 2026	superseded	ssed-makeup-1.0.0	1.0.0      	Upgrade complete
+3       	Thu Dec 17 12:58:08 2026	deployed  	ssed-makeup-1.0.0	1.0.0      	Rollback to 1   
+
+$ kubectl get all,cm,secret,pvc -n ssed-helm -l app.kubernetes.io/instance=ssed-release (before)
+NAME                                         READY   STATUS    RESTARTS   AGE
+pod/ssed-release-backend-579d56cc8-bmhgl     1/1     Running   0          19m
+pod/ssed-release-frontend-85464565-c52t2     1/1     Running   0          19m
+pod/ssed-release-frontend-85464565-kp2pv     1/1     Running   0          19m
+pod/ssed-release-frontend-85464565-tn2hs     1/1     Running   0          19m
+pod/ssed-release-postgres-6bb5c7dfbd-v2hls   1/1     Running   0          19m
+pod/ssed-release-redis-57dc645db7-2nnxr      1/1     Running   0          19m
+
+NAME                            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/ssed-release-backend    ClusterIP   10.110.93.111   <none>        3000/TCP       19m
+service/ssed-release-frontend   NodePort    10.99.254.193   <none>        80:31038/TCP   19m
+service/ssed-release-postgres   ClusterIP   10.107.42.86    <none>        5432/TCP       19m
+service/ssed-release-redis      ClusterIP   10.101.47.59    <none>        6379/TCP       19m
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/ssed-release-backend    1/1     1            1           19m
+deployment.apps/ssed-release-frontend   3/3     3            3           19m
+deployment.apps/ssed-release-postgres   1/1     1            1           19m
+deployment.apps/ssed-release-redis      1/1     1            1           19m
+
+NAME                                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/ssed-release-backend-579d56cc8     1         1         1       19m
+replicaset.apps/ssed-release-backend-fb98c8d       0         0         0       19m
+replicaset.apps/ssed-release-frontend-65c6cd7b4f   0         0         0       19m
+replicaset.apps/ssed-release-frontend-85464565     3         3         3       19m
+replicaset.apps/ssed-release-postgres-6bb5c7dfbd   1         1         1       19m
+replicaset.apps/ssed-release-redis-57dc645db7      1         1         1       19m
+
+NAME                             DATA   AGE
+configmap/ssed-release-db-init   1      19m
+
+NAME                          TYPE     DATA   AGE
+secret/ssed-release-secrets   Opaque   2      19m
+
+$ helm uninstall ssed-release -n ssed-helm --wait
+release "ssed-release" uninstalled
+
+$ helm list -n ssed-helm -a
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
+
+$ kubectl get all,cm,secret,pvc -n ssed-helm (after - orphan check)
+NAME                                         READY   STATUS        RESTARTS   AGE
+pod/ssed-release-backend-579d56cc8-bmhgl     1/1     Terminating   0          19m
+pod/ssed-release-frontend-85464565-c52t2     1/1     Terminating   0          19m
+pod/ssed-release-frontend-85464565-kp2pv     1/1     Terminating   0          19m
+pod/ssed-release-frontend-85464565-tn2hs     1/1     Terminating   0          19m
+pod/ssed-release-postgres-6bb5c7dfbd-v2hls   1/1     Terminating   0          19m
+pod/ssed-release-redis-57dc645db7-2nnxr      1/1     Terminating   0          19m
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      19m
+
+$ kubectl get secret -n ssed-helm -l owner=helm
+No resources found in ssed-helm namespace.
+
+# orphan re-check after termination (2026-12-17T13:17:49Z)
+$ kubectl get all,cm,secret,pvc -n ssed-helm
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      20m
+$ kubectl delete namespace ssed-helm  # empty lab namespace removed after uninstall

@@ -1,0 +1,49 @@
+$ kubectl get deploy,rs,pods,svc,endpoints -o wide
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME                                READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                               SELECTOR
+deployment.apps/ssed-backend        2/2     2            2           16s   backend      localhost:5000/ssed-backend:1.0.0    app.kubernetes.io/name=ssed-backend
+deployment.apps/ssed-frontend       3/3     3            3           16s   frontend     localhost:5000/ssed-frontend:1.0.0   app.kubernetes.io/name=ssed-frontend
+deployment.apps/taskflow-postgres   1/1     1            1           16s   postgres     postgres:16.6-alpine                 app.kubernetes.io/name=taskflow-postgres
+deployment.apps/taskflow-redis      1/1     1            1           16s   redis        redis:7.4.2-alpine                   app.kubernetes.io/name=taskflow-redis
+
+NAME                                           DESIRED   CURRENT   READY   AGE   CONTAINERS   IMAGES                               SELECTOR
+replicaset.apps/ssed-backend-8c58879f          2         2         2       16s   backend      localhost:5000/ssed-backend:1.0.0    app.kubernetes.io/name=ssed-backend,pod-template-hash=8c58879f
+replicaset.apps/ssed-frontend-59b757c8d6       3         3         3       16s   frontend     localhost:5000/ssed-frontend:1.0.0   app.kubernetes.io/name=ssed-frontend,pod-template-hash=59b757c8d6
+replicaset.apps/taskflow-postgres-859b5b97c4   1         1         1       16s   postgres     postgres:16.6-alpine                 app.kubernetes.io/name=taskflow-postgres,pod-template-hash=859b5b97c4
+replicaset.apps/taskflow-redis-6c4868f4df      1         1         1       16s   redis        redis:7.4.2-alpine                   app.kubernetes.io/name=taskflow-redis,pod-template-hash=6c4868f4df
+
+NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+pod/ssed-backend-8c58879f-bhlkv          1/1     Running   0          16s   10.244.0.5    minikube   <none>           <none>
+pod/ssed-backend-8c58879f-hmfnb          1/1     Running   0          16s   10.244.0.4    minikube   <none>           <none>
+pod/ssed-frontend-59b757c8d6-9rgb6       1/1     Running   0          16s   10.244.0.8    minikube   <none>           <none>
+pod/ssed-frontend-59b757c8d6-tctgd       1/1     Running   0          16s   10.244.0.7    minikube   <none>           <none>
+pod/ssed-frontend-59b757c8d6-tw87f       1/1     Running   0          16s   10.244.0.6    minikube   <none>           <none>
+pod/taskflow-postgres-859b5b97c4-mh9kd   1/1     Running   0          16s   10.244.0.9    minikube   <none>           <none>
+pod/taskflow-redis-6c4868f4df-t26sm      1/1     Running   0          16s   10.244.0.10   minikube   <none>           <none>
+
+NAME                        TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/kubernetes          ClusterIP   10.96.0.1        <none>        443/TCP        64s   <none>
+service/ssed-backend-svc    ClusterIP   10.96.140.193    <none>        3000/TCP       16s   app.kubernetes.io/name=ssed-backend
+service/ssed-frontend-svc   NodePort    10.111.255.16    <none>        80:30080/TCP   16s   app.kubernetes.io/name=ssed-frontend
+service/taskflow-postgres   ClusterIP   10.98.239.152    <none>        5432/TCP       16s   app.kubernetes.io/name=taskflow-postgres
+service/taskflow-redis      ClusterIP   10.102.171.248   <none>        6379/TCP       16s   app.kubernetes.io/name=taskflow-redis
+
+NAME                          ENDPOINTS                                   AGE
+endpoints/kubernetes          192.168.49.2:8443                           64s
+endpoints/ssed-backend-svc    10.244.0.4:3000,10.244.0.5:3000             16s
+endpoints/ssed-frontend-svc   10.244.0.6:80,10.244.0.7:80,10.244.0.8:80   16s
+endpoints/taskflow-postgres   10.244.0.9:5432                             16s
+endpoints/taskflow-redis      10.244.0.10:6379                            16s
+
+$ curl -s http://192.168.49.2:30080/health
+{"status":"ok","postgres":"ok","redis":"ok"}
+$ curl -sI http://192.168.49.2:30080
+HTTP/1.1 200 OK
+Server: nginx/1.27.4
+$ POST /api/auth/register
+{"user":{"id":1,"name":"K8s Student","email":"k8s1797512226@example.com"}}
+$ POST /api/tasks
+{"task":{"id":1,"user_id":1,"title":"Kubernetes task","description":"via NodePort","status":"Pending","created_at":"2026-12-17T12:57:06.975Z","updated_at":"2026-12-17T12:57:06.975Z"}}
+$ GET /api/tasks (x2)
+{"source":"postgres","count":1}
+{"source":"redis-cache","count":1}

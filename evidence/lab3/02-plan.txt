@@ -1,0 +1,478 @@
+$ terraform -chdir=./terraform plan -out=tfplan
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.backend will be created
+  + resource "docker_container" "backend" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (sensitive value)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "tf-taskflow-backend"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = true
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "course"
+          + value = "ai316b"
+        }
+      + labels {
+          + label = "environment"
+          + value = "lab3"
+        }
+      + labels {
+          + label = "managed-by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "taskflow"
+        }
+      + labels {
+          + label = "tier"
+          + value = "backend"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "backend",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.frontend will be created
+  + resource "docker_container" "frontend" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = [
+          + "BACKEND_UPSTREAM=backend:3000",
+        ]
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "tf-taskflow-frontend"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = true
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "config-revision"
+          + value = "1"
+        }
+      + labels {
+          + label = "course"
+          + value = "ai316b"
+        }
+      + labels {
+          + label = "environment"
+          + value = "lab3"
+        }
+      + labels {
+          + label = "managed-by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "taskflow"
+        }
+      + labels {
+          + label = "tier"
+          + value = "frontend"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "frontend",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8090
+          + internal = 80
+          + ip       = "0.0.0.0"
+          + protocol = "tcp"
+        }
+    }
+
+  # docker_container.postgres will be created
+  + resource "docker_container" "postgres" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (sensitive value)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "tf-taskflow-postgres"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = true
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "5s"
+          + retries        = 10
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD-SHELL",
+              + "pg_isready -U taskflow_user -d taskflow",
+            ]
+          + timeout        = "5s"
+        }
+
+      + labels {
+          + label = "course"
+          + value = "ai316b"
+        }
+      + labels {
+          + label = "environment"
+          + value = "lab3"
+        }
+      + labels {
+          + label = "managed-by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "taskflow"
+        }
+      + labels {
+          + label = "tier"
+          + value = "database"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "postgres",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+
+      + volumes {
+          + container_path = "/docker-entrypoint-initdb.d/init.sql"
+          + host_path      = "/home/ubuntu/repos/SSED-ESE-Mock/backend/db/init.sql"
+          + read_only      = true
+            # (2 unchanged attributes hidden)
+        }
+      + volumes {
+          + container_path = "/var/lib/postgresql/data"
+          + volume_name    = "tf-taskflow-pgdata"
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.redis will be created
+  + resource "docker_container" "redis" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = (known after apply)
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = (known after apply)
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "tf-taskflow-redis"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "unless-stopped"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = true
+      + wait_timeout                                = 60
+
+      + healthcheck {
+          + interval       = "5s"
+          + retries        = 10
+          + start_interval = "0s"
+          + start_period   = "0s"
+          + test           = [
+              + "CMD",
+              + "redis-cli",
+              + "ping",
+            ]
+          + timeout        = "3s"
+        }
+
+      + labels {
+          + label = "course"
+          + value = "ai316b"
+        }
+      + labels {
+          + label = "environment"
+          + value = "lab3"
+        }
+      + labels {
+          + label = "managed-by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "taskflow"
+        }
+      + labels {
+          + label = "tier"
+          + value = "cache"
+        }
+
+      + networks_advanced {
+          + aliases      = [
+              + "redis",
+            ]
+          + name         = (known after apply)
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.backend will be created
+  + resource "docker_image" "backend" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "localhost:5000/ssed-backend:1.0.0"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_image.frontend will be created
+  + resource "docker_image" "frontend" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "localhost:5000/ssed-frontend:1.0.0"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_image.postgres will be created
+  + resource "docker_image" "postgres" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "postgres:16.6-alpine"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_image.redis will be created
+  + resource "docker_image" "redis" {
+      + id           = (known after apply)
+      + image_id     = (known after apply)
+      + keep_locally = true
+      + name         = "redis:7.4.2-alpine"
+      + repo_digest  = (known after apply)
+    }
+
+  # docker_network.app will be created
+  + resource "docker_network" "app" {
+      + driver      = "bridge"
+      + id          = (known after apply)
+      + internal    = (known after apply)
+      + ipam_driver = "default"
+      + name        = "tf-taskflow-net"
+      + options     = (known after apply)
+      + scope       = (known after apply)
+
+      + ipam_config {
+          + subnet   = "172.28.0.0/24"
+            # (2 unchanged attributes hidden)
+        }
+
+      + labels {
+          + label = "course"
+          + value = "ai316b"
+        }
+      + labels {
+          + label = "environment"
+          + value = "lab3"
+        }
+      + labels {
+          + label = "managed-by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "taskflow"
+        }
+    }
+
+  # docker_volume.pgdata will be created
+  + resource "docker_volume" "pgdata" {
+      + driver     = (known after apply)
+      + id         = (known after apply)
+      + mountpoint = (known after apply)
+      + name       = "tf-taskflow-pgdata"
+
+      + labels {
+          + label = "course"
+          + value = "ai316b"
+        }
+      + labels {
+          + label = "environment"
+          + value = "lab3"
+        }
+      + labels {
+          + label = "managed-by"
+          + value = "terraform"
+        }
+      + labels {
+          + label = "project"
+          + value = "taskflow"
+        }
+    }
+
+  # random_password.db will be created
+  + resource "random_password" "db" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 24
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+  # random_password.jwt will be created
+  + resource "random_password" "jwt" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 48
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = false
+      + upper       = true
+    }
+
+Plan: 12 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_url         = "http://localhost:8090"
+  + container_ips   = {
+      + tf-taskflow-backend  = (known after apply)
+      + tf-taskflow-frontend = (known after apply)
+      + tf-taskflow-postgres = (known after apply)
+      + tf-taskflow-redis    = (known after apply)
+    }
+  + health_endpoint = "http://localhost:8090/health"
+  + network_name    = "tf-taskflow-net"
+  + web_host_port   = 8090
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"

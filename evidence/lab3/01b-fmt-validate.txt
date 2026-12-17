@@ -1,0 +1,5 @@
+$ terraform fmt -recursive -check
+fmt: OK (no changes)
+$ terraform -chdir=./terraform validate
+Success! The configuration is valid.
+

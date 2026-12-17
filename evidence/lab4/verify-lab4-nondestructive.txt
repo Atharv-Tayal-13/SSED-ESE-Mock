@@ -1,0 +1,27 @@
+[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261217-125707)
+[INFO]  Suites=lab4 | Destructive=false | Strict=true | Timeout=90s
+
+======================================================================
+  SUITE 4: Lab 4 — Kubernetes Deployment, Service & Chaos Self-Healing
+======================================================================
+  [PASS] TC4.1  ( 2/ 2 pts |   211ms) K8s YAML manifests contain Deployment, Service & core fields
+         | Static Kubernetes manifest structure verified
+  [PASS] TC4.2  ( 2/ 2 pts |   214ms) Server-side dry-run passes against Kubernetes API server
+         | Server-side dry-run passed against active API server
+  [PASS] TC4.3  ( 3/ 3 pts |   207ms) Deployment meets min replicas with 0 unavailable Pods
+         | Deployment 'ssed-frontend' healthy (3/3 ready)
+  [PASS] TC4.4  ( 3/ 3 pts |   206ms) All selector-matched Pods are Running and Ready
+         | All 3 Pods matching 'app.kubernetes.io/name=ssed-frontend' are Running & Ready
+  [PASS] TC4.5  ( 3/ 3 pts |   411ms) Service exposes Pods via valid type & ready Endpoint IPs
+         | Service 'ssed-frontend-svc' (NodePort) routing to 3 ready Pod endpoints
+  [SKIP] TC4.6  ( 0/ 4 pts |   206ms) Chaos test: Pod deletion triggers self-healing with new UID -> SKIPPED: Pass --allow-destructive to execute live Pod deletion chaos test
+         | SKIPPED: Pass --allow-destructive to execute live Pod deletion chaos test
+  [PASS] TC4.7  ( 3/ 3 pts |   609ms) Live HTTP traffic succeeds through Kubernetes Service
+         | Service 'ssed-frontend-svc' verified live over port-forward (port 80)
+
+======================================================================
+  FINAL VERIFICATION SCORECARD (ssed-verify-20261217-125707)
+======================================================================
+  Passed : 6   |   Failed : 0   |   Skipped : 1
+  Score  : 16 / 20 points (80%)
+======================================================================

@@ -1,0 +1,48 @@
+
+Summary:
+  Total:	150.0110 secs
+  Slowest:	0.1911 secs
+  Fastest:	0.0002 secs
+  Average:	0.0016 secs
+  Requests/sec:	17.3587
+  
+  Total data:	363000 bytes
+  Size/request:	139 bytes
+
+Response time histogram:
+  0.000 [1]	|
+  0.019 [2593]	|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+  0.038 [2]	|
+  0.057 [0]	|
+  0.077 [0]	|
+  0.096 [0]	|
+  0.115 [0]	|
+  0.134 [0]	|
+  0.153 [0]	|
+  0.172 [0]	|
+  0.191 [4]	|
+
+
+Latency distribution:
+  10% in 0.0004 secs
+  25% in 0.0006 secs
+  50% in 0.0007 secs
+  75% in 0.0014 secs
+  90% in 0.0031 secs
+  95% in 0.0042 secs
+  99% in 0.0080 secs
+
+Details (average, fastest, slowest):
+  DNS+dialup:	0.0000 secs, 0.0002 secs, 0.1911 secs
+  DNS-lookup:	0.0000 secs, 0.0000 secs, 0.0008 secs
+  req write:	0.0000 secs, 0.0000 secs, 0.0115 secs
+  resp wait:	0.0015 secs, 0.0002 secs, 0.1910 secs
+  resp read:	0.0001 secs, 0.0000 secs, 0.0044 secs
+
+Status code distribution:
+  [200]	400 responses
+  [502]	2200 responses
+
+Error distribution:
+  [4]	Get "http://localhost/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+
