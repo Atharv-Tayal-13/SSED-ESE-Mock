@@ -1,0 +1,40 @@
+$ terraform -chdir=./terraform apply tfplan
+docker_image.redis: Creating...
+docker_volume.pgdata: Creating...
+docker_network.app: Creating...
+random_password.db: Creating...
+random_password.jwt: Creating...
+docker_image.backend: Creating...
+docker_image.postgres: Creating...
+docker_image.frontend: Creating...
+docker_volume.pgdata: Creation complete after 0s [id=tf-taskflow-pgdata]
+random_password.db: Creation complete after 0s [id=none]
+random_password.jwt: Creation complete after 0s [id=none]
+docker_image.backend: Creation complete after 0s [id=sha256:0ce5c67fdd7dfecb3fc9459862bda2a27d38ab8d6785296675a959a3b501d1eelocalhost:5000/ssed-backend:1.0.0]
+docker_image.frontend: Creation complete after 0s [id=sha256:0f5274bd6e8820e74092b420b2f200e779b997b926dbdaaeecc88c9cbc309595localhost:5000/ssed-frontend:1.0.0]
+docker_image.redis: Creation complete after 0s [id=sha256:02419de7eddf55aa5bcf49efb74e88fa8d931b4d77c07eff8a6b2144472b6952redis:7.4.2-alpine]
+docker_image.postgres: Creation complete after 0s [id=sha256:1d04b9ba1d4996401f2552b51beda8187f175c0645c091e4781134fc9c9a3eefpostgres:16.6-alpine]
+docker_network.app: Creation complete after 2s [id=849982ee9af217f3c3574b5ce438662fd59662bb0a6e1c3cae2973d533c54e6b]
+docker_container.redis: Creating...
+docker_container.postgres: Creating...
+docker_container.redis: Creation complete after 7s [id=58326502f18b1e35ced374c43cb952f7c964afdc532009e425145e18c92976d7]
+docker_container.postgres: Creation complete after 7s [id=164124dd303d51b841a719c97ec5be6724a6fe4ad0ecf41e34e8ff79a292d045]
+docker_container.backend: Creating...
+docker_container.backend: Creation complete after 6s [id=b189d1adfb244e0fdf0df5d074dc379bf4bbcb75e56c54e6b7a681a90ff9dce9]
+docker_container.frontend: Creating...
+docker_container.frontend: Creation complete after 7s [id=715bb5143aaabe471fe2a278055899dfc48bf48edcacec526918999eccf189cf]
+
+Apply complete! Resources: 12 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+app_url = "http://localhost:8090"
+container_ips = {
+  "tf-taskflow-backend" = "172.28.0.4"
+  "tf-taskflow-frontend" = "172.28.0.5"
+  "tf-taskflow-postgres" = "172.28.0.3"
+  "tf-taskflow-redis" = "172.28.0.2"
+}
+health_endpoint = "http://localhost:8090/health"
+network_name = "tf-taskflow-net"
+web_host_port = 8090

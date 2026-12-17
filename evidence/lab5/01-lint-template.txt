@@ -1,0 +1,26 @@
+$ helm lint --strict ./helm/ssed-makeup
+==> Linting helm/ssed-makeup
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+$ helm template ssed-test ./helm/ssed-makeup --set image.tag=verify-tag-999 --set replicaCount=7 --set service.port=18443 | grep -E "image:|replicas:|port:"
+      port: 3000
+      port: 18443
+      port: 5432
+      port: 6379
+  replicas: 1
+          image: "localhost:5000/ssed-backend:1.0.0"
+              port: http
+              port: http
+  replicas: 7
+          image: "localhost:5000/ssed-frontend:verify-tag-999"
+              port: http
+              port: http
+  replicas: 1
+          image: "postgres:16.6-alpine"
+  replicas: 1
+          image: "redis:7.4.2-alpine"
+
+$ grep -rn "namespace:" helm/ssed-makeup/templates || echo none
+no hardcoded metadata.namespace

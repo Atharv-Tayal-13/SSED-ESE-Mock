@@ -1,0 +1,34 @@
+$ terraform -chdir=./terraform output
+app_url = "http://localhost:8090"
+container_ips = {
+  "tf-taskflow-backend" = "172.28.0.4"
+  "tf-taskflow-frontend" = "172.28.0.5"
+  "tf-taskflow-postgres" = "172.28.0.3"
+  "tf-taskflow-redis" = "172.28.0.2"
+}
+health_endpoint = "http://localhost:8090/health"
+network_name = "tf-taskflow-net"
+web_host_port = 8090
+
+$ terraform -chdir=./terraform state list
+docker_container.backend
+docker_container.frontend
+docker_container.postgres
+docker_container.redis
+docker_image.backend
+docker_image.frontend
+docker_image.postgres
+docker_image.redis
+docker_network.app
+docker_volume.pgdata
+random_password.db
+random_password.jwt
+
+$ curl -s http://localhost:8090/health
+{"status":"ok","postgres":"ok","redis":"ok"}
+$ docker ps --filter label=managed-by=terraform
+NAMES                  IMAGE          STATUS                    PORTS
+tf-taskflow-frontend   0f5274bd6e88   Up 9 seconds (healthy)    0.0.0.0:8090->80/tcp
+tf-taskflow-backend    0ce5c67fdd7d   Up 16 seconds (healthy)   3000/tcp
+tf-taskflow-postgres   1d04b9ba1d49   Up 22 seconds (healthy)   5432/tcp
+tf-taskflow-redis      02419de7eddf   Up 22 seconds (healthy)   6379/tcp

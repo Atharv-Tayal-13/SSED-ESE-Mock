@@ -1,0 +1,22 @@
+$ kubectl apply --dry-run=server -f ./k8s
+deployment.apps/ssed-backend created (server dry run)
+service/ssed-backend-svc created (server dry run)
+deployment.apps/ssed-frontend created (server dry run)
+service/ssed-frontend-svc created (server dry run)
+configmap/taskflow-db-init created (server dry run)
+persistentvolumeclaim/taskflow-pgdata created (server dry run)
+deployment.apps/taskflow-postgres created (server dry run)
+service/taskflow-postgres created (server dry run)
+deployment.apps/taskflow-redis created (server dry run)
+service/taskflow-redis created (server dry run)
+$ kubectl apply -f ./k8s
+deployment.apps/ssed-backend created
+service/ssed-backend-svc created
+deployment.apps/ssed-frontend created
+service/ssed-frontend-svc created
+configmap/taskflow-db-init created
+persistentvolumeclaim/taskflow-pgdata created
+deployment.apps/taskflow-postgres created
+service/taskflow-postgres created
+deployment.apps/taskflow-redis created
+service/taskflow-redis created

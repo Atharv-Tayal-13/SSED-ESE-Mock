@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ssed-frontend
+  labels:
+    app.kubernetes.io/name: ssed-frontend
+    app.kubernetes.io/part-of: taskflow
+    tier: frontend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ssed-frontend
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ssed-frontend
+        app.kubernetes.io/part-of: taskflow
+        tier: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: localhost:5000/ssed-frontend:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          env:
+            # Nginx's runtime resolver does not apply resolv.conf search domains, so use the FQDN
+            - name: BACKEND_UPSTREAM
+              value: ssed-backend-svc.default.svc.cluster.local:3000
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 25m, memory: 32Mi }
+            limits: { memory: 128Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ssed-frontend-svc
+  labels:
+    app.kubernetes.io/name: ssed-frontend
+    app.kubernetes.io/part-of: taskflow
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: ssed-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30080
