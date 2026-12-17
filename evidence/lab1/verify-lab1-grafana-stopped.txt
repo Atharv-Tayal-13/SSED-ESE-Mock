@@ -1,0 +1,22 @@
+[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261217-131849)
+[INFO]  Suites=lab1 | Destructive=false | Strict=true | Timeout=90s
+
+======================================================================
+  SUITE 1: Lab 1 — Docker Compose, Bridge Network & Nginx Reverse Proxy
+======================================================================
+  [PASS] TC1.1  ( 2/ 2 pts |   211ms) Dockerfiles exist for frontend/backend & pass syntax audit
+  [PASS] TC1.2  ( 3/ 3 pts |   207ms) Compose AST: shared user-defined bridge, depends_on & restart
+  [PASS] TC1.3  ( 2/ 2 pts |   215ms) Compose AST: backend publishes zero external host ports
+  [PASS] TC1.4  ( 2/ 2 pts |   410ms) Runtime: frontend & backend containers running with 0 restarts
+  [PASS] TC1.5  ( 2/ 2 pts |   409ms) Runtime: containers share non-default custom bridge network
+  [PASS] TC1.6  ( 2/ 2 pts |   409ms) Runtime: internal DNS resolves backend service & TCP connects
+  [PASS] TC1.7  ( 1/ 1 pts |   206ms) Security: backend port unreachable from host network
+  [PASS] TC1.8  ( 2/ 2 pts |  1021ms) Nginx syntax valid & forwarding headers configured
+  [PASS] TC1.9  ( 2/ 2 pts |   205ms) Nginx live HTTP proxy serves frontend & forwards API upstream
+
+======================================================================
+  FINAL VERIFICATION SCORECARD (ssed-verify-20261217-131849)
+======================================================================
+  Passed : 9   |   Failed : 0   |   Skipped : 0
+  Score  : 18 / 18 points (100%)
+======================================================================
