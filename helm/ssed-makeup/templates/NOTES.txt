@@ -1,5 +1,0 @@
-TaskFlow {{ .Values.image.tag }} deployed as release "{{ .Release.Name }}" (revision {{ .Release.Revision }}) in namespace "{{ .Release.Namespace }}".
-
-Access the UI:
-  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "ssed-makeup.fullname" . }}-frontend 8081:{{ .Values.service.port }}
-  open http://localhost:8081

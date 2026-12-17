@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 const API = '/api';
-const APP_VERSION = import.meta.env.VITE_APP_VERSION || 'dev';
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || '');
   const [user, setUser] = useState(JSON.parse(localStorage.getItem('user') || 'null'));
@@ -84,7 +83,6 @@ function App() {
       </form>
       <p className="switch">{mode === 'login' ? 'New here?' : 'Already registered?'} <button className="link" onClick={() => setMode(mode === 'login' ? 'register' : 'login')}>{mode === 'login' ? 'Create an account' : 'Log in'}</button></p>
       {message && <p className="notice">{message}</p>}
-      <p className="muted version">v{APP_VERSION}</p>
     </section>
   </main>;
 
@@ -108,7 +106,7 @@ function App() {
       </article>)}</div>}
     </section>
     {message && <p className="notice">{message}</p>}
-    <footer>TaskFlow · React + Express + PostgreSQL + Redis · v{APP_VERSION}</footer>
+    <footer>TaskFlow · React + Express + PostgreSQL + Redis</footer>
   </main>;
 }
 createRoot(document.getElementById('root')).render(<App />);
